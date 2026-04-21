@@ -23,15 +23,15 @@ def district_process(request):
         dob = Tbl_district()
         dob.districtname = dname
         if Tbl_district.objects.filter(districtname=dname).exists():
-            return HttpResponse("<script>alert('Already exists...');window.location='/Admin/district';</script>")
+            return HttpResponse("<script>alert('Already exists...');window.location='/adminapp/district';</script>")
         else:
             dob.save()
-            return HttpResponse("<script>alert('successfully inserted');window.location='/Admin/district';</script>")
+            return HttpResponse("<script>alert('successfully inserted');window.location='/adminapp/district';</script>")
 
 def deletedistrict(request,district_id):
     dob = Tbl_district.objects.get(district_id=district_id)
     dob.delete()
-    return HttpResponse("<script>alert('successfully deleted');window.location='/Admin/viewdistrict';</script>")
+    return HttpResponse("<script>alert('successfully deleted');window.location='/adminapp/viewdistrict';</script>")
 
 def viewdistrict(request):
     district = Tbl_district.objects.all()
@@ -46,7 +46,7 @@ def editdistrict_process(request, district_id):
         dob = Tbl_district.objects.get(district_id=district_id)
         dob.districtname = request.POST.get('txtdistrict')
         dob.save()
-        return HttpResponse("<script>alert('successfully updated');window.location='/Admin/adminhome'</script>")
+        return HttpResponse("<script>alert('successfully updated');window.location='/adminapp/adminhome'</script>")
 
 def bloodgrp(request):
     return render(request,'Admin/bloodgrp.html')
@@ -57,10 +57,10 @@ def bloodgrp_process(request):
         bgob = Tbl_bloodgrp()
         bgob.bloodgrp = bgname
         if Tbl_bloodgrp.objects.filter(bloodgrp=bgname).exists():
-            return HttpResponse("<script>alert('Already exists...');window.location='/Admin/bloodgrp';</script>")
+            return HttpResponse("<script>alert('Already exists...');window.location='/adminapp/bloodgrp';</script>")
         else:
             bgob.save()
-            return HttpResponse("<script>alert('successfully inserted');window.location='/Admin/bloodgrp';</script>")
+            return HttpResponse("<script>alert('successfully inserted');window.location='/adminapp/bloodgrp';</script>")
 
 def viewbloodgrp(request):
     bloodgrp = Tbl_bloodgrp.objects.all()
@@ -69,7 +69,7 @@ def viewbloodgrp(request):
 def deletebloodgrp(request,bloodgrp_id):
     bgob = Tbl_bloodgrp.objects.get(bloodgrp_id=bloodgrp_id)
     bgob.delete()
-    return HttpResponse("<script>alert('successfully deleted');window.location='/Admin/viewbloodgrp';</script>")
+    return HttpResponse("<script>alert('successfully deleted');window.location='/adminapp/viewbloodgrp';</script>")
 
 def editbloodgrp(request, bloodgrp_id):
     bloodgrp = Tbl_bloodgrp.objects.get(bloodgrp_id=bloodgrp_id)
@@ -80,7 +80,7 @@ def editbloodgrp_process(request, bloodgrp_id):
         dob = Tbl_bloodgrp.objects.get(bloodgrp_id=bloodgrp_id)
         dob.bloodgrp = request.POST.get('txtdistrict')
         dob.save()
-        return HttpResponse("<script>alert('successfully updated');window.location='/Admin/adminhome'</script>")
+        return HttpResponse("<script>alert('successfully updated');window.location='/adminapp/adminhome'</script>")
 
 def location(request):
     districts = Tbl_district.objects.all()
@@ -94,10 +94,10 @@ def location_process(request):
         lob.locationname = lname
         lob.district_id = Tbl_district.objects.get(district_id=districtid)
         if Tbl_location.objects.filter(locationname=lname,district_id=districtid).exists():
-            return HttpResponse("<script>alert('Already exists...');window.location='/Admin/location';</script>")
+            return HttpResponse("<script>alert('Already exists...');window.location='/adminapp/location';</script>")
         else:
             lob.save()
-            return HttpResponse("<script>alert('successfully inserted');window.location='/Admin/location';</script>")
+            return HttpResponse("<script>alert('successfully inserted');window.location='/adminapp/location';</script>")
 
 def viewlocation(request):
     districts = Tbl_district.objects.all()
@@ -111,7 +111,7 @@ def filllocation(request):
 def deletelocation(request,locationid):
     lob = Tbl_location.objects.get(location_id=locationid)
     lob.delete()
-    return HttpResponse("<script>alert('successfully deleted');window.location='/Admin/viewlocation';</script>")
+    return HttpResponse("<script>alert('successfully deleted');window.location='/adminapp/viewlocation';</script>")
 
 def editlocation(request, location_id):
     location = Tbl_location.objects.get(location_id=location_id)
@@ -122,7 +122,7 @@ def editlocation_process(request, location_id):
         lob = Tbl_location.objects.get(location_id=location_id)
         lob.locationname = request.POST.get("txtlocation")
         lob.save()
-        return HttpResponse("<script>alert('Location successfully updated');window.location='/Admin/adminhome'</script>")
+        return HttpResponse("<script>alert('Location successfully updated');window.location='/adminapp/adminhome'</script>")
 
 def component(request):
     return render(request,'Admin/component.html')
@@ -133,10 +133,10 @@ def component_process(request):
         cob = Tbl_componenet()
         cob.component = cname
         if Tbl_componenet.objects.filter(component=cname).exists():
-            return HttpResponse("<script>alert('Already exists...');window.location='/Admin/component';</script>")
+            return HttpResponse("<script>alert('Already exists...');window.location='/adminapp/component';</script>")
         else:
             cob.save()
-            return HttpResponse("<script>alert('successfully inserted');window.location='/Admin/component';</script>")
+            return HttpResponse("<script>alert('successfully inserted');window.location='/adminapp/component';</script>")
 
 def viewcomponent(request):
     component = Tbl_componenet.objects.all()
@@ -145,7 +145,7 @@ def viewcomponent(request):
 def deletecomponent(request,component_id):
     cob = Tbl_componenet.objects.get(component_id=component_id)
     cob.delete()
-    return HttpResponse("<script>alert('successfully deleted');window.location='/Admin/viewcomponent';</script>")
+    return HttpResponse("<script>alert('successfully deleted');window.location='/adminapp/viewcomponent';</script>")
 
 def editcomponent(request, component_id):
     component = Tbl_componenet.objects.get(component_id=component_id)
@@ -156,7 +156,7 @@ def editcomponent_process(request, component_id):
         cob = Tbl_componenet.objects.get(component_id=component_id)
         cob.component = request.POST.get('txtcomponent')
         cob.save()
-        return HttpResponse("<script>alert('successfully updated');window.location='/Admin/adminhome'</script>")
+        return HttpResponse("<script>alert('successfully updated');window.location='/adminapp/adminhome'</script>")
 
 def viewbloodbank(request):
     bloodbank = Tbl_bloodcenter.objects.filter(login__status="Requested")
@@ -181,7 +181,7 @@ def bloodbankreject(request, loginid):  # FIX: added loginid parameter
             smtp.send_message(msg)
     except Exception:
         pass
-    return HttpResponse("<script>alert('Blood bank has been rejected.');window.location='/Admin/adminhome';</script>")
+    return HttpResponse("<script>alert('Blood bank has been rejected.');window.location='/adminapp/adminhome';</script>")
 
 def bloodbankaccept(request, loginid):
     lob = Tbl_login.objects.get(loginid=loginid)
@@ -200,7 +200,7 @@ def bloodbankaccept(request, loginid):
             smtp.send_message(msg)
     except Exception:
         pass
-    return HttpResponse("<script>alert('Blood bank has been accepted.');window.location='/Admin/adminhome';</script>")
+    return HttpResponse("<script>alert('Blood bank has been accepted.');window.location='/adminapp/adminhome';</script>")
 
 def logout(request):
     request.session.clear()  # FIX: safely clear session

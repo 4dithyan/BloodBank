@@ -37,18 +37,18 @@ def blood_process(request):
         if existing_blood:
             existing_blood.stock += int(stock_to_add)
             existing_blood.save()
-            return HttpResponse("<script>alert('The Stock has been updated, Please check the inventory');window.location='/Bloodbank/bloodbankindex';</script>")
+            return HttpResponse("<script>alert('The Stock has been updated, Please check the inventory');window.location='/bloodbank/bloodbankindex';</script>")
         else:
             bob = Tbl_blood()
             bob.bloodgrp_id = blood_group
             bob.bloodbank_id = bloodbank
             bob.stock = stock_to_add
             bob.save()
-            return HttpResponse("<script>alert('The stock has been added to the inventory, Please check');window.location='/Bloodbank/bloodbankindex';</script>")
+            return HttpResponse("<script>alert('The stock has been added to the inventory, Please check');window.location='/bloodbank/bloodbankindex';</script>")
     elif request.method == "GET":
         return render(request, "blood_process_form.html")
     else:
-        return HttpResponse("<script>alert('Invalid request method.');window.location='/Bloodbank/bloodbankindex';</script>")
+        return HttpResponse("<script>alert('Invalid request method.');window.location='/bloodbank/bloodbankindex';</script>")
 
 def viewrequest(request):
     loginid =request.session.get('loginId')
@@ -76,7 +76,7 @@ def requestaccept(request, requestid):
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
             smtp.send_message(msg)
-        return HttpResponse("<script>alert('Your request has been accepted, the blood will be delivered to you on time.');window.location='/Bloodbank/bloodbankindex';</script>")
+        return HttpResponse("<script>alert('Your request has been accepted, the blood will be delivered to you on time.');window.location='/bloodbank/bloodbankindex';</script>")
 
 def requestreject(request, requestid):
     loginid =request.session.get('loginId')
@@ -94,7 +94,7 @@ def requestreject(request, requestid):
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
             smtp.send_message(msg)
-        return HttpResponse("<script>alert('We are sorry, the stock you ask would not be available.');window.location='/Bloodbank/bloodbankindex';</script>")
+        return HttpResponse("<script>alert('We are sorry, the stock you ask would not be available.');window.location='/bloodbank/bloodbankindex';</script>")
 
 def acceptedrequest(request):
     blood = Tbl_bloodrequest.objects.filter(status="Accepted")
@@ -128,7 +128,7 @@ def acceptdonation(request):
             with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
                 smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
                 smtp.send_message(msg)
-            return HttpResponse("<script>alert('Thank You for donating blood for our blood bank.');window.location='/Bloodbank/bloodbankindex';</script>")
+            return HttpResponse("<script>alert('Thank You for donating blood for our blood bank.');window.location='/bloodbank/bloodbankindex';</script>")
         elif request.POST.get('btn') == 'Reject':
             rob.status = "Rejected"
             rob.remark = request.POST.get("remark")
@@ -142,7 +142,7 @@ def acceptdonation(request):
             with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
                 smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
                 smtp.send_message(msg)
-            return HttpResponse("<script>alert('Donation request has been rejected.');window.location='/Bloodbank/bloodbankindex';</script>")
+            return HttpResponse("<script>alert('Donation request has been rejected.');window.location='/bloodbank/bloodbankindex';</script>")
 
 def donationdetails(request, requestid):
     req = Tbl_donorrequest.objects.get(drequest_id=requestid)

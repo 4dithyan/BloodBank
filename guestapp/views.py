@@ -21,15 +21,15 @@ def login_process(request):
             request.session['loginId'] = logindata.loginid
             role = logindata.role
             if role == "admin":
-                return redirect('/Admin/adminhome')
+                return redirect('/adminapp/adminhome')
             elif role == 'bloodbank':
                 if logindata.status == "Accepted":
-                    return redirect('/Bloodbank/bloodbankindex')
+                    return redirect('/bloodbank/bloodbankindex')
                 else:
                     context = {"error": "Your blood bank account is pending approval or has been rejected."}
                     return render(request, "Guest/login.html", context)
             elif role == 'donor':
-                return redirect('/User/userindex')
+                return redirect('/donor/userindex')
         else:
             context = {"error": "Invalid username or password"}
             return render(request, "Guest/login.html", context)
@@ -57,7 +57,11 @@ def bloodbankreg_process(request):
             bob.phone = request.POST.get("txtphone")
             bob.email = request.POST.get("txtmail")
             bob.file = request.FILES["proff"]
-            bob.location = Tbl_location.objects.get(location_id=request.POST.get("location"))
+            location_id = request.POST.get("location")
+            if not location_id or location_id == "0":
+                return HttpResponse("<script>alert('Please select a valid district and location.'); window.location='/bloodbankreg';</script>")
+
+            bob.location = Tbl_location.objects.get(location_id=location_id)
             bob.login = lob
             bob.save()
 
@@ -74,7 +78,7 @@ def bloodbankreg_process(request):
             except Exception:
                 pass  # Email failure should not block registration
 
-            return HttpResponse("<script>alert('Registration successful! Please wait for Admin approval before logging in.'); window.location='/index';</script>")
+            return HttpResponse("<script>alert('Registration successful! Please wait for Admin approval before logging in.'); window.location='/';</script>")
     else:
         district = Tbl_district.objects.all()
         return render(request, 'Guest/bloodbankreg.html', {'district': district})
@@ -106,7 +110,11 @@ def donor_process(request):
             dob.date_of_birth = request.POST.get("dob")
             dob.idproof = request.FILES["proff"]
             dob.lastdonationdate = request.POST.get("lastdonatedate")
-            dob.location = Tbl_location.objects.get(location_id=request.POST.get("location"))
+            location_id = request.POST.get("location")
+            if not location_id or location_id == "0":
+                return HttpResponse("<script>alert('Please select a valid district and location.'); window.location='/donor';</script>")
+
+            dob.location = Tbl_location.objects.get(location_id=location_id)
             dob.login = lob
             dob.save()
 

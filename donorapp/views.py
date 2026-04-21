@@ -37,7 +37,7 @@ def bloodrequest_process(request):
         # Check if loginId exists in the session
         login = request.session.get("loginId")
         if login is None:
-            return HttpResponse("<script>alert('You must be logged in to make a request.');window.location='/User/login';</script>")
+            return HttpResponse("<script>alert('You must be logged in to make a request.');window.location='/login';</script>")
         rob = Tbl_bloodrequest()
         rob.requireddate = request.POST.get("reqdate")
         rob.requestdate = date.today()
@@ -54,7 +54,7 @@ def bloodrequest_process(request):
         rob.remark = "NULL"
         mailid = rob.donor.email
         if Tbl_bloodrequest.objects.filter(purpose=request.POST.get("purpose")).exists():
-            return HttpResponse("<script>alert('Already exists...');window.location='/User/bloodbankviews';</script>")
+            return HttpResponse("<script>alert('Already exists...');window.location='/donor/bloodbankviews';</script>")
         else:
             rob.save()  
             msg = EmailMessage()
@@ -65,7 +65,7 @@ def bloodrequest_process(request):
             with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
                 smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
                 smtp.send_message(msg)
-            return HttpResponse("<script>alert('Your request has been submitted');window.location='/User/bloodbankviews';</script>")
+            return HttpResponse("<script>alert('Your request has been submitted');window.location='/donor/bloodbankviews';</script>")
 
 def filllocation(request):
     did = int(request.POST.get("did"))
@@ -101,7 +101,7 @@ def donorrequest_process(request):
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login('adwaithraju4@gmail.com', 'hehq kkmw ehfh nalf')  
             smtp.send_message(msg)
-        return HttpResponse("<script>alert('Your request has been submitted, Please wait for furthur notifications');window.location='/User/userindex';</script>")
+        return HttpResponse("<script>alert('Your request has been submitted, Please wait for furthur notifications');window.location='/donor/userindex';</script>")
 
 def fill_bloodbanks(request):
     location_id = request.POST.get('lid')
