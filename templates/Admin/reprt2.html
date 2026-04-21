@@ -1,0 +1,53 @@
+{% load static %}
+{% include "Admin/header.html" %}
+<div class="adminx-content">
+    <!-- <div class="adminx-aside">
+
+    </div> -->
+
+    <div class="adminx-main-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6">
+
+
+                    <h1>Registered Customer's Report</h1><br><br><br>
+                    <button type="button" class="btn btn-success">
+                        <a href="{% url 'export_excel2' %}">Export to Excel</a></button>
+                    <br><br>
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col">Sl No</th>
+                            <th scope="col">Customer Name</th>
+                            <th scope="col">Contact Number</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">pincode</th>
+                            <th scope="col">House Name</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for c in turf %}
+                        <tr>
+                            <td scope="row">{{forloop.counter}}</td>
+                            <td>{{c.customername}}</td>
+                            <td>{{c.phoneno}}</td>
+                            <td>{{c.email}}</td>
+                            <td>{{c.locationid.location_name}}</td>
+                            <td>{{c.pincode}}</td>
+                            <td>{{c.housename}}</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+</div></div>
+
+{% include "Admin/footer.html" %}

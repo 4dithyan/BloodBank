@@ -1,0 +1,26 @@
+{% load static %}
+{% include 'BloodBank/header.html' %}
+
+<div class="container" style="width:120%;margin-bottom: 5%;padding-top:0%">
+    <div class="col-md-12" style="box-shadow: 2px 2px 15px #1b93e1; border-radius:0px; top: 14px; margin-left:37px;background-color:white">
+        <h2 style="text-align: center;margin-top: 6%;font-family: fantasy;padding-top:2%">REQUEST STATUS</h2>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12" style="text-align:center">
+                <!-- Button for Request, navigates to datewise report page -->
+                <a href="{% url 'datewiserequest' %}">
+                    <input type="button" value="Request" class="btn btn-primary" style="width:200px;margin:10px;">
+                </a>
+
+                <!-- Button for Donation, replace 'donation_report' with the correct URL name -->
+                <a href="{% url 'donationrequestreport' %}">
+                    <input type="button" value="Donation" class="btn btn-secondary" style="width:200px;margin:10px;">
+                </a>
+            </div>
+        </div>
+        <br>
+    </div>
+</div>
+
+{% include 'BloodBank/footer.html' %}

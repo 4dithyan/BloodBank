@@ -1,0 +1,33 @@
+{% load static %}
+{% include 'Admin/header.html'%}
+<form action="{% url 'editcomponent_process' component.component_id %}" method="post"> 
+    {% csrf_token %}
+<div class="main-panel">
+    <div class="content">
+        <div class="page-inner">
+            <h4 class="page-title">Edit Component Details</h4>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card card-with-nav">
+                        <div class="card-body">
+                            <div class="row mt-3">
+                                <div class="col-md-10">
+                                    <div class="form-group form-group-default">
+                                        <label>Component</label>
+                                        <input type="text" class="form-control" name="txtcomponent" value="{{ component.component }}" placeholder="District Name">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right mt-3 mb-3">
+                                <button type="submit" class="btn btn-success">Edit</button>
+                                <button type="submit" class="btn btn-danger">Reset</button>
+                                {{error}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+</div>
+</form>

@@ -1,0 +1,47 @@
+{% load static %}
+{% include "Bloodbank/header.html" %}
+{% block content %}
+
+<div class="client_section layout_padding" style="height:1000px;">
+    <div class="container">
+        <h1 class="client_taital text-center">upcoming Requests</h1>
+        <div class="contact_section_2">
+            {% if requestdetails %}
+            <div class="mail_section_1">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover shadow-lg">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Request</th>
+                            <th>Requested By</th>
+                            <th>Requested Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in requestdetails %}
+                        {% if r.requireddate > today %}
+                        <tr>
+                            <td>
+
+                                <a href="#"
+                                    class="text-decoration-none font-weight-bold">
+                                    {{ r.componentid.component }}_{{ r.bloodgrpid.bloodgrp }}_
+                                    {{ r.requiredunit}}_{{ r.purpose }}
+                                </a>
+                            </td>
+                            <td>{{ r.donor.donorname }}</td>
+                            <td>{{ r.requireddate }}</td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No Requests received.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% include "Bloodbank/footer.html" %}

@@ -1,0 +1,120 @@
+{% load static %}
+{% include 'Donor/head.html' %}
+<script src="{% static 'Donor/jquery-3.7.1.min.js' %}"></script>
+<script>
+    $(document).ready(function() {
+      $.ajaxSetup({
+        headers: { "X-CSRFToken": '{{csrf_token}}' }
+      });
+
+      // District selection change event
+      $('#district').change(function () {
+        var district_id = $(this).val();
+        $.ajax({
+          type: "POST",
+          url: '{% url "filllocation" %}',
+          data: { did: district_id },
+          dataType: "json",
+          success: function (data) {
+            $('#location').empty();
+            $('#location').append('<option value="0">--Select Location--</option>'); // Reset location options
+            $.each(data, function (key, val) {
+              var row = "<option value='"+val.location_id+"'>"+val.locationname+"</option>";
+              $('#location').append(row);
+            });
+          }
+        });
+      });
+
+      // Location selection change event
+      
+      $('#location').change(function () {
+        var location_id = $(this).val();
+        if (location_id != "0") {
+          $.ajax({
+            type: "POST",
+            url: '{% url "fill_bloodbanks" %}', // URL to fetch blood banks
+            data: { lid: location_id },
+            dataType: "json",
+            success: function (data) {
+              $('#bloodbank').empty();
+              $('#bloodbank').append('<option value="0">--Select Blood Bank--</option>'); // Reset blood bank options
+              $.each(data, function (key, val) {
+                var row = "<option value='"+val.bloodbank_id+"'>"+val.bloodbankname+"</option>";
+                $('#bloodbank').append(row);
+              });
+            }
+          });
+        } else {
+          $('#bloodbank').empty();
+          $('#bloodbank').append('<option value="0">--Select Blood Bank--</option>'); // Reset if no location is selected
+        }
+      });
+    });
+</script>
+
+<!-- MAKE AN APPOINTMENT -->
+<section id="appointment" data-stellar-background-ratio="3">
+    <div class="container">
+         <div class="row">
+              <div class="col-md-6 col-sm-6">
+                   <img src="{% static 'Donor/styles/images/blood2.jpg' %}" class="img-responsive" alt="" width="250" height="500">
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+                   <!-- CONTACT FORM HERE -->
+                   <form id="appointment-form" role="form" method="POST" action="{% url 'donorrequest_process' %}">
+                    {% csrf_token %}
+                        <!-- SECTION TITLE -->
+                        <div class="section-title wow fadeInUp" data-wow-delay="0.4s">
+                             <h2>Make an appointment</h2>
+                        </div>
+
+                         <input type="hidden" class="form-control" value="1" name="unit" placeholder="Donated Unit">
+
+                             <div class="col-md-6 col-sm-6">
+                                  <label for="select">Choose Bloodgrp</label>
+                                  <select class="form-control" name="bloodgrp" id="bloodgrp" required>
+                                   <option value="">--select--</option>
+                                   {% for b in blood %}
+                                   <option value="{{b.bloodgrp_id}}">{{ b.bloodgrp}}</option>
+                                   {% endfor %}
+                               </select>
+                             </div>
+
+                              <div class="col-md-6 col-sm-6">
+                                   <label for="select">Choose District</label>
+                                   <select class="form-control" name="district" id="district" required>
+                                        <option>--Select District--</option>
+                                        {% for d in district %}
+                                        <option value="{{d.district_id}}">{{ d.districtname }}</option>
+                                        {% endfor %}
+                                   </select>
+                              </div>
+  
+                           <div class="col-md-6 col-sm-6">
+                                <label for="select">Choose Location</label>
+                                <select class="form-control" name="location" id="location" required>
+                                     <option value="0">--Select Location--</option>
+                                </select>
+                           </div>
+
+                           <div class="col-md-6 col-sm-6">
+                                <label for="select">Choose Blood Bank</label>
+                                <select class="form-control" name="bloodbank" id="bloodbank" required>
+                                     <option value="0">--Select Blood Bank--</option>
+                                </select>
+                           </div>
+
+                             <div class="col-md-12 col-sm-12">
+                                  <button type="submit" class="form-control" id="cf-submit" name="submit">Submit</button>
+                             </div>
+                         </div>
+                        {{error}}
+                  </form>
+              </div>
+
+         </div>
+    </div>
+</section>
+{% include 'Donor/foot.html' %}

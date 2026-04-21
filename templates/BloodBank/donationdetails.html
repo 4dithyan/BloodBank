@@ -1,0 +1,48 @@
+{% load static %}
+{% include 'BloodBank/header.html'%}
+<form method="post" action="{% url 'acceptdonation' %}">
+    {% csrf_token %}
+<div class="container rounded bg-white mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-3 border-right">
+            <div class="d-flex flex-column align-items-center text-center p-3 py-5"><img class="rounded-circle mt-5" width="150px" src="/upload/{{req.donor.idproof}}"><span class="font-weight-bold"></span><span class="text-black-50"></span><span> </span></div>
+        </div>
+        <div class="col-md-5 border-right">
+            <div class="p-3 py-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-right">Profile</h4>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-12"><label class="labels">Name</label><input type="text" class="form-control" value={{req.donor.donorname}} placeholder="first name" readonly></div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-12"><label class="labels"></label><input type="hidden" class="form-control" name="reqid" placeholder="enter phone number" value="{{req.drequest_id}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Mobile Number</label><input type="text" class="form-control" placeholder="enter phone number" value="{{req.donor.phone}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Email ID</label><input type="text" class="form-control" placeholder="enter address line 1" value="{{req.donor.email}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Gender</label><input type="text" class="form-control" placeholder="enter address line 2" value="{{req.donor.gender}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Date of Birth</label><input type="text" class="form-control" placeholder="enter address line 2" value="{{req.donor.date_of_birth}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Disrict</label><input type="text" class="form-control" placeholder="enter address line 2" value="{{req.donor.location.district_id.districtname}}" readonly></div>
+                    <div class="col-md-12"><label class="labels">Location</label><input type="text" class="form-control" placeholder="enter email id" value="{{req.donor.location.locationname}}" readonly></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 py-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-right">Request Details</h4>
+                </div>
+                <div class="col-md-12"><label class="labels">Blood Group</label><input type="text" class="form-control" placeholder="experience" value="{{req.bloodgrp.bloodgrp}}" readonly></div> <br>
+                <div class="col-md-12"><label class="labels">Request Date</label><input type="text" class="form-control" placeholder="additional details" value="{{req.requestdate}}" readonly></div><br>
+                <div class="col-md-12"><label class="labels">Schedule date</label><input type="date" name="Scedule" class="form-control" placeholder="additional details" value=""></div><br>
+                <div class="col-md-12"><label class="labels">Remark</label><textarea class="form-group-2 mb-4" name="remark" placeholder="Enter your message here..." rows="4" cols="35"></textarea></div><br>
+                <div class="mt-2 text-center"><button class="btn btn-success" name="btn" value="Accept" type="submit">ACCEPT</button></a>
+                <button class="btn btn-danger" name="btn" value="Reject" type="submit">REJECT</button></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{{error}}
+</form>
+{% include 'BloodBank/footer.html'%}

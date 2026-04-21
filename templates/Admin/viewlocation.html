@@ -1,0 +1,93 @@
+{% load static %}
+{% include 'Admin/header.html' %}
+<script src="{% static 'Admin/assets/jquery-3.7.1.min.js' %}"></script>
+<script>
+    $(document).ready(function() {
+      //alert('haii');
+     $.ajaxSetup({
+        headers: { "X-CSRFToken": '{{csrf_token}}' }
+      });
+      $('#district_id').change(function () {
+        var district_id = $(this).val();
+          //alert(district_id);
+        $.ajax({
+          type: "POST",
+          url: '{% url "filllocation" %}',
+          data: { did: district_id },
+          dataType: "json",
+          success: function (data) {
+            $('#locations').empty();
+              //alert("test");
+              s = 1;
+              $.each(data, function (key, val) {
+              var id=val.location_id;
+              var deleteurl='{% url "deletelocation" 0 %}'.replace('0', id);
+              var editurl='{% url "editlocation" 0 %}'.replace('0', id);
+              var row = '<tr> <td>' + s++ + '</td>' +
+                            '<td>' + val.locationname + '</td>'+
+                            '<td class="text-danger"><a href=" ' + deleteurl +'">Delete</a></td>'+
+                            '<td class="text-primary"><a href=" ' + editurl +'">Edit</a></td>'+
+                      '</tr>';
+              $('#locations').append(row);
+          });
+          }
+        });
+      });
+    });
+    </script> 
+<br><br><br><br><br>
+
+<div class="midde_cont">
+   <div class="container-fluid">
+      <div class="row column_title">
+         <div class="col-md-12">
+            <div class="page_title">
+               <h2>Tables</h2>
+            </div>
+         </div>
+      </div>
+
+      <div class="container-fluid">
+          <div class="row justify-content-center"> <!-- Added justify-content-center to center content -->
+              <div class="col-md-8"> <!-- Adjusted column width to control the table's width -->
+                  <div class="white_shd full margin_bottom_40">
+                      <div class="full graph_head">
+                          <div class="heading1 margin_0">
+                              <h2>Location Details</h2>
+                          </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group form-group-default">
+                            <label>District Name</label>
+                            <select class="form-control" name="district_id" id="district_id">
+                                <option value="">--select--</option>
+                                {% for d in districts %}
+                                <option value="{{d.district_id}}">{{d.districtname}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                      <div class="table_section padding_infor_info">
+                          <div class="table-responsive-sm">
+                              <table class="table">
+                                  <thead class="thead-dark">
+                                      <tr>
+                                          <th>SI.No</th>
+                                          <th>Location</th>
+                                          <th>Delete</th>
+                                          <th>Edit</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody id="locations">
+                                    
+                                  </tbody>
+                              </table>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+   </div>
+</div> 
+{% include 'Admin/footer.html' %}

@@ -1,0 +1,133 @@
+{% load static %}
+{% include 'Guest/head.html'%}
+
+<script src="{% static 'Admin/assets/jquery-3.7.1.min.js' %}"></script>
+<script>
+    $(document).ready(function() {
+      //alert('haii');
+     $.ajaxSetup({
+        headers: { "X-CSRFToken": '{{csrf_token}}' }
+      });
+      $('#district').change(function () {
+        var district_id = $(this).val();
+          //alert(district_id);
+        $.ajax({
+          type: "POST",
+          url: '{% url "filllocation" %}',
+          data: { did: district_id },
+          dataType: "json",
+
+          success: function (data) {
+            $('#location').empty();
+              //alert("test");
+              $.each(data, function (key, val) {
+              var row = "<option value='"+val.location_id+"'>"+val.locationname+"</option>";
+              $('#location').append(row);
+          });
+          }
+        });
+      });
+    });
+    </script> 
+
+<!-- MAKE AN APPOINTMENT -->
+<section id="appointment" data-stellar-background-ratio="3">
+    <div class="container">
+         <div class="row">
+
+              <div class="col-md-6 col-sm-6">
+                   <img src="{% static 'Donor/styles/images/blood2.jpg' %}" class="img-responsive" alt="" width="250" height="500">
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+                   <!-- CONTACT FORM HERE -->
+                   <form id="appointment-form" role="form" method="post" action="{% url 'donor_process' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                        <!-- SECTION TITLE -->
+                        <div class="section-title wow fadeInUp" data-wow-delay="0.4s">
+                             <h2>Register</h2>
+                        </div>
+
+                        <div class="wow fadeInUp" data-wow-delay="0.8s">
+                             <div class="col-md-6 col-sm-6">
+                                  <label for="name">Name of Donor</label>
+                                  <input type="text" class="form-control" id="name" name="txtdonor" placeholder="Enter name of Donor">
+                             </div>
+
+                             <div class="col-md-6 col-sm-6">
+                              <label for="email">Contact.No</label>
+                              <input type="number" class="form-control" name="txtphone" placeholder="Phone Number">
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="select">Choose District</label>
+                              <select class="form-control" name="district" id="district" required>
+                                   <option>--Select District--</option>
+                                   {% for d in district %}
+                                    <option value="{{d.district_id}}">{{ d.districtname }}</option>
+                                    {% endfor %}
+                              </select>
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="select">Choose Location</label>
+                              <select class="form-control" name="location" id="location" required>
+                                   <option value="0">--Select Location--</option>
+                              </select>
+                         </div>
+
+                             <div class="col-md-6 col-sm-6">
+                                  <label for="email">Email</label>
+                                  <input type="email" class="form-control" name="txtmail" placeholder="Your Email">
+                             </div>
+
+                             <div class="col-lg-6">
+                              <div class="form-group">
+                                   <label for="select">Gender</label>
+                                  <select class="form-control" id="gender" name="gender" required>
+                                    <option>--Select Gender--</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="others">Others</option>
+                                  </select>
+                              </div>
+                          </div>
+
+                          <div class="col-md-6 col-sm-6">
+                              <label for="email">Date of Birth</label>
+                              <input type="date" class="form-control" name="dob" placeholder="Ientification">
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="email">ID Proff</label>
+                              <input type="file" class="form-control" name="proff" placeholder="Ientification">
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="email">Last day Blood Donated</label>
+                              <input type="date" class="form-control" name="lastdonatedate" placeholder="Ientification">
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="email">Username</label>
+                              <input type="text" class="form-control" name="txtusername" placeholder="Enter Username">
+                         </div>
+
+                         <div class="col-md-6 col-sm-6">
+                              <label for="email">Password</label>
+                              <input type="password" class="form-control" name="password" placeholder="Enter Password">
+                         </div>
+
+                             <div class="col-md-12 col-sm-12">
+                                  <button type="submit" class="form-control" id="cf-submit" name="submit">Submit</button>
+                             </div>
+                        </div>
+                        {{error}}
+                  </form>
+              </div>
+
+         </div>
+    </div>
+</section>
+{% include 'Guest/foot.html'%}

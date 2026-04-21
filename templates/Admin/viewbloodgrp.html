@@ -1,0 +1,57 @@
+{% load static %}
+{% include 'Admin/header.html' %}
+<br><br><br><br><br>
+<div class="midde_cont">
+   <div class="container-fluid">
+      <div class="row column_title">
+         <div class="col-md-12">
+            <div class="page_title">
+               <h2>Tables</h2>
+            </div>
+         </div>
+      </div>
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="white_shd full margin_bottom_40">
+                <div class="full graph_head">
+                    <div class="heading1 margin_0">
+                        <h2>Blood Group Details</h2>
+                    </div>
+                </div>
+                <div class="table_section padding_infor_info">
+                    <div class="table-responsive-sm">
+                        <table class="table">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>SI.No</th>
+                                    <th>District</th>
+                                    <th>Delete</th>
+                                    <th>Edit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                              {% for b in bloodgrp %}
+                             <tr>
+                                <td>{{ forloop.counter}}</td>
+                                <td>{{ b.bloodgrp }}</td>
+                                <td><a href="{% url 'deletebloodgrp' bloodgrp_id=b.bloodgrp_id %}"
+                                    onclick="return confirm('Do you want to delete?')"
+                                    class="btn btn-danger">DELETE</a>
+                                    <td><a href="{% url 'editbloodgrp' bloodgrp_id=b.bloodgrp_id %}"
+                                        class="btn btn-primary">EDIT</a>
+                                </td>
+                             </tr>
+                             {% endfor %}
+                          </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+{% include 'Admin/footer.html' %}

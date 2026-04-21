@@ -1,0 +1,107 @@
+{% load static %}
+{% include "Bloodbank/header.html" %}
+{% block content %}
+
+<div class="client_section layout_padding" style="height:1000px;">
+    <div class="container">
+        <h1 class="client_taital text-center">Request Details</h1>
+
+        <!-- Popup notification if the request's required date is today or in the future -->
+        {% if request.requireddate >= today %}
+            <div id="notification-popup" class="notification-popup">
+                <div class="popup-content">
+                    <span id="close-popup" class="close-popup">&times;</span>
+                    <h3>Request Due Today or in the Future:</h3>
+                    <p>
+                        Request for <strong>{{ request.componentid.component }}_{{ request.bloodgrpid.bloodgrp }}_{{ request.requiredunit }}_{{ request.purpose }}</strong> is scheduled for <strong>{{ request.requireddate }}</strong>.
+                    </p>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Request details section -->
+        <div class="contact_section_2">
+            <div class="mail_section_1">
+                <table class="table table-bordered table-hover shadow-lg">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Request</th>
+                            <th>Requested By</th>
+                            <th>Requested Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ request.componentid.component }}_{{ request.bloodgrpid.bloodgrp }}_{{ request.requiredunit }}_{{ request.purpose }}</td>
+                            <td>{{ request.donor.donorname }}</td>
+                            <td>{{ request.requireddate }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+{% include "Bloodbank/footer.html" %}
+
+<!-- Add custom JS and CSS for the pop-up -->
+<script src="{% static 'Admin/assets/jquery-3.7.1.min.js' %}"></script>
+
+<script>
+    $(document).ready(function() {
+        // Show the popup if the request date is today or in the future
+        {% if request.requireddate >= today %}
+            $('#notification-popup').fadeIn();
+        {% endif %}
+
+        // Close the popup when the close button is clicked
+        $('#close-popup').click(function() {
+            $('#notification-popup').fadeOut();
+        });
+
+        // Auto-close the popup after 10 seconds
+        setTimeout(function() {
+            $('#notification-popup').fadeOut();
+        }, 10000); // Close after 10 seconds
+    });
+</script>
+
+<!-- CSS for the Popup -->
+<style>
+    .notification-popup {
+        display: none;
+        position: fixed;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #f8f9fa;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        z-index: 1000;
+    }
+
+    .popup-content {
+        position: relative;
+    }
+
+    .close-popup {
+        position: absolute;
+        top: 0;
+        right: 0;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .popup-content h3 {
+        color: #007bff;
+        font-size: 24px;
+    }
+
+    .popup-content p {
+        font-size: 18px;
+    }
+</style>

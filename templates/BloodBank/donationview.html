@@ -1,0 +1,52 @@
+{% load static %}
+{% include 'Bloodbank/header.html' %}
+<br><br><br><br><br>
+<div class="midde_cont">
+   <div class="container-fluid">
+      <div class="row column_title">
+         <div class="col-md-12">
+            <div class="page_title">
+            </div>
+         </div>
+      </div>
+      <div class="container-fluid">
+         <div class="row justify-content-center">
+            <div class="col-md-8">
+               <div class="white_shd full margin_bottom_40">
+                  <div class="full graph_head">
+                     <div class="heading1 margin_0">
+                        <h2>Donation Requests</h2>
+                     </div>
+                  </div>
+                  <div class="table_section padding_infor_info">
+                     <div class="table-responsive-sm">
+                        <table class="table">
+                           <thead class="thead-dark">
+                              <tr>
+                                 <th>SI.No</th>
+                                 <th>Donor</th>
+                                 <th>Blood Group</th>
+                                 <th>Location</th>
+                                 <th>view more</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              {% for d in donation %}
+                                 <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ d.donor.donorname }}</td>
+                                    <td>{{ d.bloodgrp.bloodgrp }}</td>
+                                    <td>{{ d.bloodbank.location.locationname }}</td>
+                                    <td><a href="{% url 'donationdetails' requestid=d.drequest_id%}"><button class="btn btn-primary">VIEW MORE</button></a></td> 
+                                 </tr>
+                              {% endfor %}
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+{% include 'Bloodbank/footer.html' %}
